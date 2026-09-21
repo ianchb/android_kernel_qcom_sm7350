@@ -887,6 +887,9 @@ static int fuse_try_move_page(struct fuse_copy_state *cs, struct page **pagep)
 	folio_clear_uptodate(newfolio);
 	folio_clear_mappedtodisk(newfolio);
 
+	if (folio_test_large(newfolio))
+		goto out_fallback_unlock;
+
 	if (fuse_check_folio(newfolio) != 0)
 		goto out_fallback_unlock;
 
@@ -2072,7 +2075,6 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
 
 	if (!err && (req->in.h.opcode == FUSE_LOOKUP ||
 		     req->in.h.opcode == (FUSE_LOOKUP | FUSE_POSTFILTER)) &&
-	    fuse_bpf_backing_allowed(req->fm->sb) &&
 		req->args->out_args[1].size == sizeof(struct fuse_entry_bpf_out)) {
 		struct fuse_entry_bpf_out *febo = (struct fuse_entry_bpf_out *)
 				req->args->out_args[1].value;

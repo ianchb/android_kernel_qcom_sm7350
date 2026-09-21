@@ -55,6 +55,12 @@ struct kvm_ffa_buffers {
 	u64 vm_creating_bitmap;
 };
 
+enum protected_vm_state {
+	PROTECTED_VM_ALIVE = 0,
+	PROTECTED_VM_DYING,
+	PROTECTED_VM_DEAD,
+};
+
 /*
  * Holds the relevant data for running a protected vm.
  */
@@ -83,16 +89,22 @@ struct pkvm_hyp_vm {
 	 */
 	struct pkvm_hyp_vcpu *primary_vcpu;
 
+	/*
+	 * Set once the guest relinquishes a page in the pvmfw range: pvmfw
+	 * is never copied into that range again.
+	 */
+	bool pvmfw_relinquished;
+
 	unsigned short refcount;
 
 	hyp_spinlock_t vcpus_lock;
 
 	/*
-	 * True when the guest is being torn down. When in this state, the
-	 * guest's vCPUs can't be loaded anymore, but its pages can be
+	 * Bigger than one when the guest is being torn down. When in this state,
+	 * the guest's vCPUs can't be loaded anymore, but its pages can be
 	 * reclaimed by the host.
 	 */
-	bool is_dying;
+	enum protected_vm_state is_dying;
 
 	struct kvm_ffa_buffers ffa_buf;
 	struct list_head vm_list;
@@ -170,7 +182,7 @@ static inline bool pkvm_ipa_range_has_pvmfw(struct pkvm_hyp_vm *vm,
 	struct kvm_protected_vm *pkvm = &vm->kvm.arch.pkvm;
 	u64 pvmfw_load_end = pkvm->pvmfw_load_addr + pvmfw_size;
 
-	if (!pkvm_hyp_vm_has_pvmfw(vm))
+	if (!pkvm_hyp_vm_has_pvmfw(vm) || vm->pvmfw_relinquished)
 		return false;
 
 	return ipa_end > pkvm->pvmfw_load_addr && ipa_start < pvmfw_load_end;

@@ -1545,6 +1545,12 @@ static inline struct fuse_backing *fuse_backing_get(struct fuse_backing *fb)
 static inline void fuse_backing_put(struct fuse_backing *fb)
 {
 }
+
+static inline int fuse_passthrough_fadvise(struct fuse_file *ff, loff_t offset,
+					   loff_t len, int advice)
+{
+	return -EOPNOTSUPP;
+}
 #endif
 
 void fuse_backing_files_init(struct fuse_conn *fc);
@@ -1575,6 +1581,7 @@ ssize_t fuse_passthrough_splice_write(struct pipe_inode_info *pipe,
 				      struct file *out, loff_t *ppos,
 				      size_t len, unsigned int flags);
 ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma);
+int fuse_passthrough_fadvise(struct fuse_file *ff, loff_t offset, loff_t len, int advice);
 
 /* backing.c */
 
@@ -2234,25 +2241,6 @@ static inline int fuse_bpf_run(struct bpf_prog *prog, struct fuse_bpf_args *fba)
 	fer;								\
 })
 
-static inline bool fuse_bpf_backing_allowed(struct super_block *sb)
-{
-	if (sb && sb->s_root) {
-		struct inode *root_inode = d_inode(sb->s_root);
-
-		if (root_inode) {
-			struct fuse_inode *fi = get_fuse_inode(root_inode);
-
-			return fi && fi->backing_inode;
-		}
-	}
-	return false;
-}
-
-#else /* CONFIG_FUSE_BPF */
-static inline bool fuse_bpf_backing_allowed(struct super_block *sb)
-{
-	return false;
-}
 #endif /* CONFIG_FUSE_BPF */
 
 #endif /* _FS_FUSE_I_H */
