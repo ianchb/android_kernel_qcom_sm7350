@@ -25,6 +25,7 @@
 #include <trace/hooks/preemptirq.h>
 #include <trace/hooks/fips140.h>
 #include <trace/hooks/ufshcd.h>
+#include <trace/hooks/mmc.h>
 #include <trace/hooks/cgroup.h>
 #include <trace/hooks/sys.h>
 #include <trace/hooks/iommu.h>
@@ -131,6 +132,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_caller_id);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_caller);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_ext_header);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_console_emit_next_record);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpufreq_online);
@@ -426,6 +428,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dpm_wait_start);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dpm_wait_finish);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuset_attach_task);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuset_css_online);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_erofs_iostat_submit);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_erofs_iostat_update);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_f2fs_iostat_submit);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_f2fs_iostat_update);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_uplink_send_msg);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_inet_create);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sock_create);
@@ -794,8 +800,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_override_exec_folio_order);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_do_swap_page_relax);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_do_swap_page_start);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_do_swap_page_done);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mmc_blk_reset);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mmc_attach_sd);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sdhci_get_cd);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mmc_gpio_cd_irqt);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_netlink_alloc_skb);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_skb_free_head);
+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_unlock_mmap_bypass);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_submit_bio_post);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_submit_bio_pre);
 EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_request_issue_err);
